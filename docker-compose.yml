@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  auto-om:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: auto-om:latest
+    container_name: auto-om-server
+
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+      - AUTO_OM_CONFIG=/app/application.yaml
+      # SSH password from environment (more secure)
+      - SSH_PASSWORD=${SSH_PASSWORD:-}
+
+    # Volume mounts
+    volumes:
+      # Mount configuration file
+      - ./application.yaml:/app/application.yaml:ro
+      # Mount SSH keys (optional, for key-based authentication)
+      - ${SSH_KEY_PATH:-./ssh_keys}:/home/autoom/.ssh:ro
+      # Persist data directory
+      - auto-om-data:/app/data
+
+    # Port mapping for HTTP/SSE mode
+    ports:
+      - "${HTTP_PORT:-8000}:8000"
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Network mode
+    network_mode: "host"  # Use host network for SSH connections to work properly
+
+# Named volumes
+volumes:
+  auto-om-data:
+    driver: local
+
+# Optional: Define external network
+# networks:
+#   auto-om-network:
+#     driver: bridge

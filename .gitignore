@@ -1,0 +1,92 @@
+# Byte-compiled / optimized / DLL files
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Environments
+.env
+.env.*
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+log/
+
+# Cache
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Claude
+.claude/
+CLAUDE.md
+
+# MCP specific
+*.db
+*.sqlite
+*.sqlite3
+
+# Documentation (internal use only)
+ISSUE.md
+POSTMAN.md
+SSE_STATUS.md
+
+# SSH keys and sensitive files
+ssh_keys/
+*.pem
+*.key
+id_rsa*
+id_ed25519*

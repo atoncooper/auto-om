@@ -1,0 +1,12 @@
+# ========== auto-om 项目 换行符强制配置 ==========
+# 所有文件默认强制使用 LF 换行符 (Linux标准)
+* text eol=lf
+
+# Windows专用的bat脚本，使用CRLF换行符 (只在Windows运行，不影响Linux)
+*.bat text eol=crlf
+
+# 二进制文件(图片/压缩包)，Git不做任何处理，防止损坏
+*.png binary
+*.jpg binary
+*.zip binary
+*.tar.gz binary
